@@ -105,7 +105,7 @@ Mutable struct to store all simulation results and history for multi-task hive s
 mutable struct nSimulationResults
     # Historical data
     bees_tasks_history::Array{Int, 3}
-    bees_suppression_history::Array{Bool, 3}
+    bees_suppression_history::Array{Bool, 3} #arguably unnecessary
     
     # Event count histories (per bee, per task, per time step)
     production_count_history::Array{Int, 3}
@@ -270,7 +270,7 @@ and create configurations through keyword arguments.
 - `max_simulation_time = 100.0`
 - `n_tasks = 5`
 - `interaction_kernel_prefactor_type = :standard_prefactor`
-- `interaction_kernel_heaviside_arg_type = :standard_heaviside_arg`
+- `interaction_kernel_heaviside_arg_type = :difference`
 - `record_history_interval = 1.0`
 """
 # Container struct for HiveConfig parameters with default values
@@ -321,7 +321,7 @@ function nHiveConfigParams(;
     max_simulation_time::Float64 = 100.0,
     n_tasks::Int = 5,
     interaction_kernel_prefactor_type::Symbol = :standard_prefactor,
-    interaction_kernel_heaviside_arg_type::Symbol = :standard_heaviside_arg,
+    interaction_kernel_heaviside_arg_type::Symbol = :difference,
     record_history_interval::Float64 = 1.0
 )
     # Validate rates (must be non-negative)
