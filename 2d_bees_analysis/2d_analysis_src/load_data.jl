@@ -65,7 +65,6 @@ function build_master_dataframe(base_dir::String)
     for entry in readdir(base_dir; join=true)
         config_file = joinpath(entry, "config.json")
         if isfile(config_file)
-            println("try loading config file for $(config_file)")
             cfg = load_config(config_file)
             cfg[!, :run_path] .= entry
             push!(rows, cfg)
