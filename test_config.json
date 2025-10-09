@@ -1,0 +1,21 @@
+{
+    "max_simulation_time": 2,
+    "n_bees": 2,
+    "init_suppression_prob": 0.1,
+    "lambda_sensitivity": 1.5,
+    "production_rate": 0.5,
+    "interaction_rate": 0.2,
+    "init_tasks_range": [
+        1,
+        5
+    ],
+    "record_history_interval": 1,
+    "n_tasks": 2,
+    "time_period_suppression": 0.5,
+    "random_init": false,
+    "interaction_kernel_prefactor_type": "arithmetic_mean",
+    "resolve_suppression_rate": 0.8,
+    "seed": 12345,
+    "interaction_kernel_heaviside_arg_type": "task_specific",
+    "degeneration_rate": 0.1
+}
