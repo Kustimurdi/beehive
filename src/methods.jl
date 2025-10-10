@@ -401,7 +401,7 @@ Simulation proceeds until:
 History is recorded at intervals specified by `hive.config.record_history_interval`.
 At the end, updates results metadata including final_time, total_events, and config.
 """
-function run_gillespie_simulation!(hive::nHive)
+function run_gillespie_simulation!(hive::nHive; verbose::Bool=false)
     # Record initial state at time 0
     results = nSimulationResults(hive.config)  # Reset results to ensure clean state
     document_history!(results, hive)
@@ -423,6 +423,10 @@ function run_gillespie_simulation!(hive::nHive)
             document_history!(results, hive)
             next_record_time += hive.config.record_history_interval
         end
+
+        if verbose && total_events % 1000 == 0
+            println("Time: $(round(hive.current_time, digits=2)), Events: $total_events")
+        end
     end
     
     # Store final metadata in results
@@ -430,11 +434,11 @@ function run_gillespie_simulation!(hive::nHive)
     results.total_events = total_events
     results.config = hive.config
     
-    # Update total event counters
-    results.total_production_events = vec(sum(hive.current_epoch_production_count, dims=1))
-    results.total_degeneration_events = vec(sum(hive.current_epoch_degeneration_count, dims=1))
-    results.total_suppression_events = vec(sum(hive.current_epoch_suppression_count, dims=1))
-    results.total_resolution_events = vec(sum(hive.current_epoch_resolution_count, dims=1))
+    # Update total event counters - sum over all bees and time periods for each task
+    results.total_production_events = vec(sum(results.production_count_history, dims=(1,3)))
+    results.total_degeneration_events = vec(sum(results.degeneration_count_history, dims=(1,3)))
+    results.total_suppression_events = vec(sum(results.suppression_count_history, dims=(1,3)))
+    results.total_resolution_events = vec(sum(results.resolution_count_history, dims=(1,3)))
 
     return results
 end

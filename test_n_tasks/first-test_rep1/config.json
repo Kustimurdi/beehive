@@ -1,0 +1,24 @@
+{
+    "max_simulation_time": 2,
+    "n_bees": 2,
+    "replicate": 1,
+    "init_suppression_prob": 0,
+    "lambda_sensitivity": 10,
+    "production_rate": 500,
+    "interaction_rate": 10,
+    "run_timestamp": "2025-10-10T15:58:48.116",
+    "random_seed": 12345,
+    "init_tasks_range": [
+        250,
+        250
+    ],
+    "record_history_interval": 1,
+    "n_tasks": 2,
+    "time_period_suppression": 1,
+    "random_init": true,
+    "interaction_kernel_prefactor_type": "standard_prefactor",
+    "resolve_suppression_rate": 100000000,
+    "seed": 12345,
+    "interaction_kernel_heaviside_arg_type": "difference",
+    "degeneration_rate": 1
+}

@@ -1,0 +1,13 @@
+time_step,time,bee_id,task_id,is_suppressed
+0,0.0,1,1,false
+0,0.0,1,2,false
+0,0.0,2,1,false
+0,0.0,2,2,false
+1,1.0,1,1,true
+1,1.0,1,2,true
+1,1.0,2,1,true
+1,1.0,2,2,true
+2,2.0,1,1,true
+2,2.0,1,2,true
+2,2.0,2,1,true
+2,2.0,2,2,true

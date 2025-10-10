@@ -44,7 +44,10 @@ function parse_commandline()
             help = "Verbose output"
             action = :store_true
         "--save-results"
-            help = "Whether to save results to files"
+            help = "Whether to save results (states and summary) to files"
+            action = :store_true
+        "--save-all"
+            help = "Whether to save all results to files"
             action = :store_true
         # Direct parameter specification (overrides config file)
         "--n-bees"
@@ -114,9 +117,9 @@ end
 function create_default_config()
     """Create default configuration dictionary"""
     return Dict(
-        "n_bees" => 10,
+        "n_bees" => 5,
         "n_tasks" => 2,
-        "max_simulation_time" => 10.0,
+        "max_simulation_time" => 3.0,
         "production_rate" => 500,
         "degeneration_rate" => 1,
         "interaction_rate" => 10,
@@ -126,7 +129,7 @@ function create_default_config()
         "record_history_interval" => 1.0,
         "random_init" => true,
         "init_tasks_range" => [250, 250],
-        "init_suppression_range" => 0.0,
+        "init_suppression_prob" => 0.0,
         "interaction_kernel_prefactor_type" => "standard_prefactor",
         "interaction_kernel_heaviside_arg_type" => "difference",
         "seed" => nothing  # Will be auto-generated if not specified
@@ -191,14 +194,14 @@ function initialize_hive_from_config(config::Dict)
         println("Random initialization of hive state...")
         n_min, n_max = config["init_tasks_range"]
         hive.current_task_values .= rand(n_min:n_max, config["n_bees"], config["n_tasks"])
-        hive.current_suppression_states .= rand(config["n_bees"]) .< config["init_suppression_prob"]
+        hive.current_suppression_values .= rand(config["n_bees"]) .< config["init_suppression_prob"]
     end
 
     return hive
 end
 
 function run_single_simulation(config::Dict, output_dir::String, run_folder_name::String; 
-                              timestamp::Bool=false, verbose::Bool=true, save_results=false)
+                              timestamp::Bool=false, verbose::Bool=true, save_results=false, save_all=false)
     """Run a single simulation with given configuration"""
     
     # Make a copy to avoid modifying the original config
@@ -233,9 +236,10 @@ function run_single_simulation(config::Dict, output_dir::String, run_folder_name
     # Initialize hive
     hive = initialize_hive_from_config(config)
     
+    println("Starting simulation...")
     # Run simulation
     start_time = time()
-    results = run_gillespie_simulation!(hive)
+    results = run_gillespie_simulation!(hive, verbose=verbose)
 
     end_time = time()
     
@@ -259,11 +263,20 @@ function run_single_simulation(config::Dict, output_dir::String, run_folder_name
     end
 
     run_output_dir = joinpath(output_dir, foldername)
-    save_simulation_results(results, run_output_dir;
-                            save_states=true,
-                            save_summary=true,
-                            save_events=false,
-                            save_suppression=false)
+    
+    if save_all
+        save_simulation_results(results, run_output_dir;
+                                save_states=true,
+                                save_summary=true,
+                                save_events=true,
+                                save_suppression=true)
+    else        
+        save_simulation_results(results, run_output_dir;
+                                save_states=true,
+                                save_summary=false,
+                                save_events=true,
+                                save_suppression=false)
+    end
 
     # Save configuration and metadata
     save_metadata_to_config(config, run_output_dir)
@@ -284,6 +297,12 @@ function main()
     # Merge with command line arguments
     config = merge_config_with_args(config, args)
 
+    println("Running simulation with the following configuration:")
+    for (key, value) in config
+        println("  $key: $value")
+    end
+    println()
+
     # Run simulation
     results = run_single_simulation(
         config,
@@ -291,7 +310,8 @@ function main()
         args["run-folder-name"];
         timestamp=args["timestamp"],
         verbose=args["verbose"],
-        save_results=args["save-results"]
+        save_results=args["save-results"],
+        save_all=args["save-all"]
     )
     
     println("Simulation completed successfully!")

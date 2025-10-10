@@ -1,21 +1,22 @@
 {
     "max_simulation_time": 2,
     "n_bees": 2,
-    "init_suppression_prob": 0.1,
-    "lambda_sensitivity": 1.5,
-    "production_rate": 0.5,
-    "interaction_rate": 0.2,
+    "n_tasks": 2,
+    "init_suppression_prob": 0.0,
+    "lambda_sensitivity": 10,
+    "production_rate": 500,
+    "interaction_rate": 10,
     "init_tasks_range": [
-        1,
-        5
+        250,
+        250
     ],
     "record_history_interval": 1,
-    "n_tasks": 2,
-    "time_period_suppression": 0.5,
-    "random_init": false,
-    "interaction_kernel_prefactor_type": "arithmetic_mean",
-    "resolve_suppression_rate": 0.8,
+    "time_period_suppression": 1,
+    "random_init": true,
+    "interaction_kernel_prefactor_type": "standard_prefactor",
+    "resolve_suppression_rate": 100000000,
     "seed": 12345,
-    "interaction_kernel_heaviside_arg_type": "task_specific",
-    "degeneration_rate": 0.1
+    "interaction_kernel_heaviside_arg_type": "difference",
+    "degeneration_rate": 1
 }
+
